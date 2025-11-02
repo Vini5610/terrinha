@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nossa História</title>
+<style>
+  /* Reset */
+  body, html {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(180deg, #4a567e 0%, #2c3b58 100%);
+    color: white;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 20px 40px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
+  header .back-arrow {
+    cursor: pointer;
+    font-size: 22px;
+    user-select: none;
+  }
+  header .title {
+    flex-grow: 1;
+  }
+  header .heart {
+    font-size: 20px;
+    user-select: none;
+  }
+
+  /* Title & Subtitle */
+  h1.title-main {
+    font-weight: 900;
+    font-size: 28px;
+    margin: 4px 0 8px 0;
+  }
+  p.subtitle {
+    font-weight: 400;
+    font-size: 14px;
+    margin: 0 0 20px 0;
+    opacity: 0.8;
+  }
+
+  /* Timeline container */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Timeline item */
+  .event {
+    display: flex;
+    gap: 12px;
+  }
+
+  /* Left side: icon + text */
+  .event .left {
+    flex-shrink: 0;
+    width: 110px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255 255 255 / 0.75);
+  }
+  /* Ícone calendário */
+  .event .left svg.calendar-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    fill: rgba(255 255 255 / 0.75);
+    margin-top: 2px;
+  }
+
+  /* Círculo coração */
+  .event .left .heart-circle {
+    background: rgba(255 255 255 / 0.25);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 4px; /* pequeno espaço entre texto e círculo */
+  }
+  .event .left .heart-circle svg.heart-icon {
+    fill: white;
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Right side: card conteúdo */
+  .event .right {
+    background: rgba(255 255 255 / 0.15);
+    border-radius: 12px;
+    padding: 16px 20px;
+    flex-grow: 1;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.15);
+  }
+  .event .right h3 {
+    font-weight: 700;
+    font-size: 18px;
+    margin: 0 0 8px 0;
+  }
+  .event .right p {
+    font-weight: 400;
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Responsividade */
+  @media (max-width: 420px) {
+    .container {
+      padding: 16px 14px 40px;
+    }
+    .event {
+      gap: 10px;
+    }
+    .event .left {
+      width: 90px;
+      font-size: 12px;
+      gap: 6px;
+    }
+    .event .left svg.calendar-icon {
+      width: 16px;
+      height: 16px;
+    }
+    .event .left .heart-circle {
+      width: 28px;
+      height: 28px;
+      margin-left: 3px;
+    }
+    .event .left .heart-circle svg.heart-icon {
+      width: 14px;
+      height: 14px;
+    }
+    .event .right {
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .event .right h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="back-arrow" onclick="window.location.href='index.html'" aria-label="Voltar">&#8592;</div>
+      <div class="title">Nossa História</div>
+      <div class="heart" aria-hidden="true">❤</div>
+    </header>
+    <h1 class="title-main">Nossa História</h1>
+    <p class="subtitle">A linha do tempo do nosso amor</p>
+
+    <section class="timeline" role="list" aria-label="Linha do tempo da história de amor">
+
+      <article class="event" role="listitem" tabindex="0" aria-label="Início">
+        <div class="left">
+          <svg aria-hidden="true" focusable="false" class="calendar-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM5 8h14v2H5V8zm0 4h14v6H5v-6z"/>
+          </svg>
+          Início
+          <div class="heart-circle" aria-hidden="true">
+            <svg class="heart-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+        <div class="right">
+          <h3>Como nos Conhecemos </h3>
+          <p>o dia que gabriel me convenceu de ir para escola com ele e acabei te vendo e tivermos o primeiro contato, ali eu estava exausto e com problemas, mas falar com vc curou todos por um momento, a vdd e que eu fiquei triste quando vc disse que precissava ir para a sala e feliz quando voltou kkk</p>
+        </div>
+      </article>
+
+      <article class="event" role="listitem" tabindex="0" aria-label="Semanas Depois">
+        <div class="left">
+          <svg aria-hidden="true" focusable="false" class="calendar-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM5 8h14v2H5V8zm0 4h14v6H5v-6z"/>
+          </svg>
+          Primeiro Contato
+          <div class="heart-circle" aria-hidden="true">
+            <svg class="heart-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+        <div class="right">
+          <h3>Primeiro Contato</h3>
+          <p>O primeiro contato que a gente teve foi no instagram, voce nao tinha celular e ficava roubando o de Egrinaldo kkk, eu lembro que vc passava horas comigo, ate que Egrinaldo perguntou se a gente ia namorar ou não kk, e claro que eu queria</p>
+        </div>
+      </article>
+
+      <article class="event" role="listitem" tabindex="0" aria-label="Nosso Aniversário">
+        <div class="left">
+          <svg aria-hidden="true" focusable="false" class="calendar-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM5 8h14v2H5V8zm0 4h14v6H5v-6z"/>
+          </svg>
+          Nosso Primeiro Encontro
+          <div class="heart-circle" aria-hidden="true">
+            <svg class="heart-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+        <div class="right">
+          <h3>Primeiro Encontro</h3>
+          <p>Nosso primeiro encontro foi no seu Aniversário, voce fez todo um planejamento onde so o GameStation deu certo, mas so de esta com voce foi otimo.</p>
+        </div>
+      </article>
+
+      <article class="event" role="listitem" tabindex="0" aria-label="Momentos Especiais">
+        <div class="left">
+          <svg aria-hidden="true" focusable="false" class="calendar-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM5 8h14v2H5V8zm0 4h14v6H5v-6z"/>
+          </svg>
+          Nosso Segundo Encontro
+          <div class="heart-circle" aria-hidden="true">
+            <svg class="heart-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+        <div class="right">
+          <h3>Nosso segundo Encontro</h3>
+          <p>bom nosso segundo encontro foi o dia que tudo iniciou de verdade, o dia que eu descobri que voce e a garota que eu quero para a minha vida e o dia que eu te pedi em namoro.</p>
+        </div>
+      </article>
+
+      <article class="event" role="listitem" tabindex="0" aria-label="Agora">
+        <div class="left">
+          <svg aria-hidden="true" focusable="false" class="calendar-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM5 8h14v2H5V8zm0 4h14v6H5v-6z"/>
+          </svg>
+          Tempo
+          <div class="heart-circle" aria-hidden="true">
+            <svg class="heart-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+        <div class="right">
+          <h3>Nosso Tempo</h3>
+          <p>imfelizmente nao da para contar so coisas boas, como todos casais temos nossas falhas, o dia que eu pedi o tempo foi um dia dificil para nos dois e nao vamos entrar em detalhes.</p>
+        </div>
+      </article>
+
+      <article class="event" role="listitem" tabindex="0" aria-label="Agora">
+        <div class="left">
+          <svg aria-hidden="true" focusable="false" class="calendar-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM5 8h14v2H5V8zm0 4h14v6H5v-6z"/>
+          </svg>
+          Agora
+          <div class="heart-circle" aria-hidden="true">
+            <svg class="heart-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+        <div class="right">
+          <h3>Nosso Presente</h3>
+          <p>Este momento, aqui e agora, vivendo nossa história de amor todos os dias.</p>
+        </div>
+      </article>
+
+      <article class="event" role="listitem" tabindex="0" aria-label="Para Sempre">
+        <div class="left">
+          <svg aria-hidden="true" focusable="false" class="calendar-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM5 8h14v2H5V8zm0 4h14v6H5v-6z"/>
+          </svg>
+          Para<br />Sempre
+          <div class="heart-circle" aria-hidden="true">
+            <svg class="heart-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.42 5.5 5.5 0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+        <div class="right">
+          <h3>Nosso Futuro</h3>
+          <p>Juntos, caminhando lado a lado para sempre, construindo sonhos e vivencias inesquecíveis.</p>
+        </div>
+      </article>
+
+    </section>
+  </div>
+</body>
+</html>

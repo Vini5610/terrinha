@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nossos Vídeos</title>
+<style>
+  /* Reset e estilo base */
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #ff8a80 0%, #ff7096 100%);
+    color: white;
+  }
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 12px 16px 40px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+  }
+  .back-arrow {
+    cursor: pointer;
+    margin-right: 12px;
+    font-weight: bold;
+    font-size: 24px;
+    user-select: none;
+  }
+  header h1 {
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0;
+  }
+  header .heart {
+    margin-left: 8px;
+    font-size: 20px;
+  }
+
+  /* Title e subtítulo */
+  .main-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 20px 0 8px;
+  }
+  .subtitle {
+    font-weight: 400;
+    font-size: 16px;
+    margin-bottom: 16px;
+    opacity: 0.9;
+  }
+
+  /* Cards dos vídeos */
+  .video-card {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: white;
+  }
+  .video-card:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+  .video-thumb {
+    position: relative;
+    height: 180px;
+    background-position: center;
+    background-size: cover;
+  }
+  .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .play-button:after {
+    content: '';
+    display: inline-block;
+    margin-left: 5px;
+    border-style: solid;
+    border-width: 10px 0 10px 16px;
+    border-color: transparent transparent transparent #ff7096;
+  }
+  .video-info {
+    padding: 12px 16px 16px;
+  }
+  .video-info h2 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .video-info p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  /* Popup de vídeo */
+  .popup-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right:0;
+    bottom:0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  .popup-video.active {
+    display: flex;
+  }
+  .popup-content {
+    position: relative;
+    width: 90%;
+    max-width: 640px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .popup-content video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .popup-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    user-select: none;
+    z-index: 10;
+  }
+
+  
+/* ... restante do CSS ... */
+
+.popup-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right:0;
+  bottom:0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 20px; /* espaço para evitar que conteúdo encoste nas bordas */
+  box-sizing: border-box;
+}
+
+.popup-video.active {
+  display: flex;
+}
+
+.popup-content {
+  position: relative;
+  width: 100%;
+  max-width: 600px;     /* largura máxima do vídeo */
+  max-height: 80vh;     /* altura máxima 80% da viewport */
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content video {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;     /* limita altura do vídeo */
+  display: block;
+  border-radius: 12px;
+  background: black;
+}
+
+.popup-close {
+  position: fixed; /* fixo na tela para ficar sempre acessível */
+  top: 15px;
+  right: 15px;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  user-select: none;
+  z-index: 1000;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(0,0,0,0.7);
+  transition: background-color 0.3s ease;
+}
+
+.popup-close:hover {
+  background: rgba(255,255,255,0.7);
+  color: black;
+}
+
+/* Responsividade */
+@media (max-width: 640px) {
+  .popup-content {
+    max-width: 95vw;
+    max-height: 75vh;
+  }
+  .popup-close {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+</style>
+
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="back-arrow" onclick="window.location.href='index.html'">&#8592;</div>
+    <div style="font-weight:600; font-size: 20px;">Nossos Vídeos <span class="heart">❤️</span></div>
+  </header>
+
+  <h1 class="main-title">Nossos Vídeos</h1>
+  <p class="subtitle">Momentos especiais em movimento</p>
+
+  <div class="video-card" data-video-src="videos/WhatsApp Video 2025-11-01 at 16.29.45 (1).mp4" style="--bg-url: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhlSe2hXB7QT1Yt0IabQ8G0y_ByYr2Nw1Bfg&s');">
+    <div class="video-thumb" style="background-image: var(--bg-url);">
+      <div class="play-button"></div>
+    </div>
+    <div class="video-info">
+      <h2>Nosso Primeiro Dia Juntos</h2>
+      <p>Um dia que mudou nossas vidas para sempre</p>
+    </div>
+  </div>
+
+  <div class="video-card" data-video-src="videos/WhatsApp Video 2025-11-01 at 16.29.45.mp4" style="--bg-url: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR4_LFO3IZe_ONmS4PRakmJEVdO-utErv__Q&s');">
+    <div class="video-thumb" style="background-image: var(--bg-url);">
+      <div class="play-button"></div>
+    </div>
+    <div class="video-info">
+      <h2>segundo encontro</h2>
+      <p>o dia que eu soube que era voce a mulher da minha vida</p>
+    </div>
+  </div>
+
+ 
+</div>
+
+<!-- Popup -->
+<div class="popup-video" id="popupVideo">
+  <div class="popup-content">
+    <div class="popup-close" id="popupClose">&times;</div>
+    <video id="popupPlayer" controls></video>
+  </div>
+</div>
+
+<script>
+  const videoCards = document.querySelectorAll('.video-card');
+  const popup = document.getElementById('popupVideo');
+  const popupPlayer = document.getElementById('popupPlayer');
+  const popupClose = document.getElementById('popupClose');
+
+  videoCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const src = card.getAttribute('data-video-src');
+      popupPlayer.src = src;
+      popup.classList.add('active');
+      popupPlayer.play();
+    });
+  });
+
+  popupClose.addEventListener('click', () => {
+    popupPlayer.pause();
+    popupPlayer.src = "";
+    popup.classList.remove('active');
+  });
+
+  // Fecha o popup ao clicar fora do vídeo
+  popup.addEventListener('click', (e) => {
+    if (e.target === popup) {
+      popupPlayer.pause();
+      popupPlayer.src = "";
+      popup.classList.remove('active');
+    }
+  });
+</script>
+
+</body>
+</html>

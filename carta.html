@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cartas de Amor</title>
+<style>
+  /* Reset e estilo base */
+  body, html {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+      Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(180deg, #b26d8b 0%, #4e6587 100%);
+    min-height: 100vh;
+    color: white;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* Header comum */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    color: white;
+  }
+  .back-arrow {
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1;
+    padding: 4px 8px;
+  }
+  .heart {
+    font-size: 24px;
+    margin: 0 8px;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 28px;
+    margin: 4px 0;
+  }
+  h2 {
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0 0 4px 0;
+  }
+  p.subtitle {
+    font-weight: 400;
+    font-style: italic;
+    margin: 0 0 16px 0;
+    opacity: 0.9;
+  }
+
+  /* Lista */
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: rgba(255 255 255 / 0.2);
+    border-radius: 12px;
+    padding: 16px 16px 16px 56px;
+    position: relative;
+    cursor: pointer;
+    box-shadow:
+      0 1px 4px rgba(0,0,0,0.15),
+      inset 0 0 15px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease;
+  }
+  .card:hover {
+    background: rgba(255 255 255 / 0.35);
+  }
+  .card .icon-envelope {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    fill: white;
+    opacity: 0.8;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  .card-subtitle {
+    font-style: italic;
+    margin: 0 0 8px 0;
+    opacity: 0.85;
+    font-size: 14px;
+  }
+  .card-text {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Página carta (detalhe) */
+  .letter {
+    background: rgba(255 255 255 / 0.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    line-height: 1.5;
+    font-size: 16px;
+    white-space: pre-wrap;
+    margin-bottom: 24px;
+  }
+
+  /* Botão fechar */
+  .btn-close {
+    display: block;
+    width: 100%;
+    background: rgba(255 255 255 / 0.25);
+    border-radius: 12px;
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .btn-close:hover {
+    background: rgba(255 255 255 / 0.45);
+  }
+
+  /* Oculta e exibe páginas */
+  .page {
+    display: none;
+  }
+  .page.active {
+    display: block;
+  }
+
+
+
+  .back-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255 255 255 / 0.2);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      z-index: 20;
+    }
+    .back-btn:hover {
+      background: rgba(255 255 255 / 0.4);
+    }
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Página Lista -->
+  <section id="page-list" class="page active" aria-label="Lista de cartas de amor" role="region">
+
+    <header>
+        <button class="back-btn" onclick="window.location.href='index.html'" aria-label="Voltar">
+            <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+      <span class="back-arrow" style="visibility:hidden;">&#8592;</span>
+      <div>Cartas de Amor <span class="heart">❤️</span></div>
+    </header>
+
+    <h1>Cartas de Amor</h1>
+    <p class="subtitle">Palavras do fundo do meu coração</p>
+
+    <div class="card-list">
+      <article class="card" tabindex="0" data-id="0" aria-label="Carta Para Você, Meu Amor">
+        <svg class="icon-envelope" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v.01L12 13 2 6.01V6zm0 2.99v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9L12 15 2 8.99z"/></svg>
+        <h2 class="card-title">Para Você, Meu Amor</h2>
+        <p class="card-subtitle">Sempre</p>
+        <p class="card-text">Desde o primeiro dia que te vi, soube que você era especial...</p>
+      </article>
+
+      <article class="card" tabindex="0" data-id="1" aria-label="Carta Razões Para Te Amar">
+        <svg class="icon-envelope" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v.01L12 13 2 6.01V6zm0 2.99v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9L12 15 2 8.99z"/></svg>
+        <h2 class="card-title">Razões Para Te Amar</h2>
+        <p class="card-subtitle">Todos os dias</p>
+        <p class="card-text">São infinitas as razões pelas quais meu coração escolheu você...</p>
+      </article>
+
+      <article class="card" tabindex="0" data-id="2" aria-label="Carta Nossa História">
+        <svg class="icon-envelope" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v.01L12 13 2 6.01V6zm0 2.99v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9L12 15 2 8.99z"/></svg>
+        <h2 class="card-title">Nossa História</h2>
+        <p class="card-subtitle">Para sempre</p>
+        <p class="card-text">Cada capítulo da nossa história é meu favorito...</p>
+      </article>
+    </div>
+
+  </section>
+
+  <!-- Página Carta -->
+  <section id="page-letter" class="page" aria-label="Carta selecionada" role="region">
+    <header>
+      <button class="back-arrow" aria-label="Voltar para lista de cartas">&#8592;</button>
+      <div>Cartas de Amor <span class="heart">❤️</span></div>
+    </header>
+
+    <h1 id="letter-title">Título da Carta</h1>
+    <p class="subtitle" id="letter-subtitle">Subtítulo da Carta</p>
+
+    <article class="letter" id="letter-content" tabindex="0">
+      <!-- conteúdo da carta aqui -->
+    </article>
+
+    <button class="btn-close" id="close-letter">Fechar</button>
+    
+  </section>
+
+</div>
+
+<script>
+  const cartas = [
+    {
+      title: "Para Você, Meu Amor",
+      subtitle: "Sempre",
+      text: `Meu amor,
+
+Desde o primeiro dia que te vi, soube que você era especial. Seu sorriso iluminou meu mundo de uma forma que eu nunca imaginei ser possível.
+
+Cada momento ao seu lado é um presente. Sua risada é minha música favorita, seus olhos são meu lugar seguro, e seu abraço é meu lar.
+
+Obrigado por existir e por fazer parte da minha vida. Você me faz querer ser uma pessoa melhor todos os dias.
+
+Te amo mais do que palavras podem expressar.
+
+Para sempre seu,
+❤️`
+    },
+    {
+      title: "Razões Para Te Amar",
+      subtitle: "Todos os dias",
+      text: `São infinitas as razões pelas quais meu coração escolheu você, mas aqui estão algumas que quero sempre lembrar:
+
+- Seu jeito carinhoso de cuidar de mim.
+- A forma como você me entende sem eu precisar dizer nada.
+- Seus sonhos que agora são nossos sonhos.
+- Cada risada que compartilhamos.
+
+Estar ao seu lado é a maior bênção da minha vida.
+
+Com todo meu amor,
+❤️`
+    },
+    {
+      title: "Nossa História",
+      subtitle: "Para sempre",
+      text: `Cada capítulo da nossa história é meu favorito. Desde aquele primeiro encontro até hoje, construímos um amor sólido e verdadeiro.
+
+Você é a pessoa que me completa, que me inspira e que me faz sorrir todos os dias.
+
+Vamos juntos escrever muitos outros capítulos, sempre com amor e cumplicidade.
+
+Com carinho,
+❤️`
+    }
+  ];
+
+  // Elementos
+  const pageList = document.getElementById('page-list');
+  const pageLetter = document.getElementById('page-letter');
+  const letterTitle = document.getElementById('letter-title');
+  const letterSubtitle = document.getElementById('letter-subtitle');
+  const letterContent = document.getElementById('letter-content');
+  const closeBtn = document.getElementById('close-letter');
+  const backArrow = pageLetter.querySelector('.back-arrow');
+
+  // Função para abrir carta
+  function abrirCarta(id) {
+    const carta = cartas[id];
+    letterTitle.textContent = carta.title;
+    letterSubtitle.textContent = carta.subtitle;
+    letterContent.textContent = carta.text;
+    pageList.classList.remove('active');
+    pageLetter.classList.add('active');
+    letterContent.focus();
+  }
+
+  // Função para fechar carta
+  function fecharCarta() {
+    pageLetter.classList.remove('active');
+    pageList.classList.add('active');
+    // Retorna foco para a lista (primeira carta) para acessibilidade
+    pageList.querySelector('.card').focus();
+  }
+
+  // Clique nos cards da lista
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => abrirCarta(card.dataset.id));
+    card.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        abrirCarta(card.dataset.id);
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', fecharCarta);
+  backArrow.addEventListener('click', fecharCarta);
+</script>
+
+</body>
+</html>

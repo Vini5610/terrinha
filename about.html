@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nossas Fotos - Para Meu Amor</title>
+  <style>
+    /* Reset e estilos base iguais à página inicial */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fc6a8c 0%, #735d7f 100%);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 15px;
+      user-select: none;
+      position: relative;
+    }
+    body {
+      overflow-y: auto; /* Permite scroll para a galeria */
+    }
+    main.container {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Coração grande no topo */
+    .heart-icon {
+      font-size: 48px;
+      margin-bottom: 18px;
+      user-select: none;
+      filter: drop-shadow(0 0 5px rgba(255 255 255 / 0.85)) drop-shadow(0 0 10px rgba(255 114 143 / 0.8));
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.38);
+      user-select: text;
+    }
+
+    p.intro {
+      font-weight: 400;
+      font-size: 1rem;
+      margin-bottom: 40px;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.25);
+      user-select: text;
+      line-height: 1.4;
+    }
+
+    /* Botão voltar */
+    .back-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255 255 255 / 0.2);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      z-index: 20;
+    }
+    .back-btn:hover {
+      background: rgba(255 255 255 / 0.4);
+    }
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    /* Galeria de fotos */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 15px;
+    }
+    .photo {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Modal para visualização */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+    }
+    .modal .close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.8);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 24px;
+      color: #333;
+    }
+
+    /* Corações flutuantes (igual à página inicial) */
+    .floating-hearts {
+      pointer-events: none;
+      position: fixed;
+      bottom: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: visible;
+      z-index: 5;
+      user-select: none;
+    }
+    .floating-heart {
+      position: absolute;
+      color: #ff5b86;
+      font-size: 14px;
+      opacity: 0.8;
+      animation-name: floatUp;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 5px #ff2c63);
+      user-select: none;
+      will-change: transform, opacity;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-35px) scale(1.1); opacity: 1; }
+      100% { transform: translateY(-160px) scale(0.75); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='index.html'" aria-label="Voltar">
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+
+  <main class="container" role="main" aria-label="Galeria de Fotos">
+    <div aria-hidden="true" class="heart-icon">❤️</div>
+    <h1>Nossas Fotos</h1>
+    <p class="intro">Momentos capturados com todo o carinho, para guardar para sempre</p>
+
+    <div class="gallery">
+      <!-- Fotos de exemplo (substitua por suas próprias) -->
+      <div class="photo" onclick="openModal('foto/WhatsApp Image 2025-11-01 at 16.27.30 (1).jpeg')">
+        <img src="foto/WhatsApp Image 2025-11-01 at 16.27.30 (1).jpeg" alt="Foto 1" loading="lazy">
+      </div>
+      <div class="photo" onclick="openModal('foto/WhatsApp Image 2025-11-01 at 16.27.30.jpeg')">
+        <img src="foto/WhatsApp Image 2025-11-01 at 16.27.30.jpeg" alt="Foto 2" loading="lazy">
+      </div>
+      <div class="photo" onclick="openModal('foto/WhatsApp Image 2025-11-01 at 16.29.45.jpeg')">
+        <img src="foto/WhatsApp Image 2025-11-01 at 16.29.45.jpeg" alt="Foto 3" loading="lazy">
+      </div>
+      <div class="photo" onclick="openModal('foto/WhatsApp Image 2025-11-01 at 16.29.46.jpeg')">
+        <img src="foto/WhatsApp Image 2025-11-01 at 16.29.46.jpeg" alt="Foto 4" loading="lazy">
+      </div>
+      <!--
+      <div class="photo" onclick="openModal('#')">
+        <img src="#" alt="Foto 5" loading="lazy">
+      </div>
+      <div class="photo" onclick="openModal('#')">
+        <img src="#" alt="Foto 6" loading="lazy">
+      </div>
+      -->
+      <!-- Adicione mais fotos aqui -->
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="photoModal">
+    <button class="close" onclick="closeModal()">×</button>
+    <img id="modalImg" src="" alt="Foto ampliada">
+  </div>
+
+  <!-- Corações flutuantes -->
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <script>
+    // Funções para modal
+    function openModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('photoModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('photoModal').style.display = 'none';
+    }
+
+    // Corações flutuantes (igual ao index)
+    const container = document.querySelector('.floating-hearts');
+    const heartsCount = 20;
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1) + min);
+    }
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.style.left = randomInt(5, 95) + 'vw';
+      heart.style.fontSize = randomInt(12, 24) + 'px';
+      const duration = randomInt(6, 12);
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = (-duration * Math.random()) + 's';
+      const colorVariants = ['#ff557c', '#ff2c63', '#ff8fa1', '#ffa1b4', '#fc6a8c'];
+      heart.style.color = colorVariants[randomInt(0, colorVariants.length - 1)];
+      heart.style.opacity = (Math.random() * 0.3 + 0.5).toFixed(2);
+      heart.innerText = '❤️';
+      container.appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+        createHeart();
+      }, duration * 1000);
+    }
+    for (let i = 0; i < heartsCount; i++) {
+      createHeart();
+    }
+  </script>
+</body>
+</html>
